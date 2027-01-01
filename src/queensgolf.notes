@@ -584,7 +584,7 @@ C 0x87E1 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
 C 0x87E4 ¿en el green?
 C 0x87E8 la linea de la bola, en puntos
 C 0x87EC la columna de la bola, en puntos
-C 0x87EF el mapa, 72 por 78
+C 0x87EF el mapa del hoyo, caracter a caracter
 C 0x87F2 HL mas A y E
 C 0x87F6 el caracter que hay debajo de la bola
 C 0x87FB la altura de la bola
@@ -938,7 +938,7 @@ C 0xA953 1, el recorrido es el de la cinta
 C 0xA956 ¿el del cartucho?
 C 0xA959 los de la cinta
 L 0xA95C de_la_cinta_o_no
-C 0xA960 el mapa, 72 por 78
+C 0xA960 el mapa del hoyo, caracter a caracter
 L 0xA965 otra_fila_de_piezas
 L 0xA968 otra_pieza
 C 0xA970 H por E
@@ -1298,7 +1298,7 @@ C 0xB375 De piezas de 4 por 4; las del cartucho o las de la cinta
 C 0xB379 donde esta la bandera
 C 0xB37E la columna de la bandera, en puntos
 C 0xB384 la linea de la bandera, en puntos
-C 0xB389 el mapa, 72 por 78
+C 0xB389 el mapa del hoyo, caracter a caracter
 C 0xB38C HL mas A y E
 C 0xB39A la musica
 L 0xB39E pon_un_trozo
@@ -1314,7 +1314,7 @@ C 0xB404 ni hombre ni bichos
 C 0xB40A empieza en 1
 C 0xB40C el hoyo, de 1 a 18
 C 0xB40F el primer hoyo, de fondo
-C 0xB418 el mapa, 72 por 78
+C 0xB418 el mapa del hoyo, caracter a caracter
 C 0xB427 la musica
 L 0xB42D otra_bola Las letras de GOLF, bola a bola
 C 0xB437 de columna y renglon a direccion
@@ -1843,7 +1843,7 @@ C 0xBE7A donde empieza el green a lo alto
 C 0xBE81 32 unidades por punto
 C 0xBE83 H por E
 L 0xBE92 el_campo_entero
-C 0xBE92 el mapa, 72 por 78
+C 0xBE92 el mapa del hoyo, caracter a caracter
 L 0xBE9A el_campo_entero_p1
 L 0xBEA4 resta_el_borde
 C 0xBEA5 el hoyo, de 1 a 18

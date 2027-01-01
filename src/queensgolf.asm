@@ -1046,7 +1046,7 @@ que_pisa_la_bola:		; D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 a
 	jr z,en_el_green_no_hay_nada		;87e6
 	ld de,(0d01ch)		;87e8   ; la linea de la bola, en puntos
 	ld a,(0d01bh)		;87ec   ; la columna de la bola, en puntos
-	ld hl,0c000h		;87ef   ; el mapa, 72 por 78
+	ld hl,0c000h		;87ef   ; el mapa del hoyo, caracter a caracter
 	call casilla_de_un_sitio		;87f2   ; HL mas A y E
 	ld a,(hl)			;87f5
 	ld (0d04ch),a		;87f6   ; el caracter que hay debajo de la bola
@@ -2531,7 +2531,7 @@ de_la_cinta_o_no:
 	add hl,de			;a95c
 	push hl			;a95d
 	pop ix		;a95e
-	ld de,0c000h		;a960   ; el mapa, 72 por 78
+	ld de,0c000h		;a960   ; el mapa del hoyo, caracter a caracter
 	ld b,00ah		;a963
 otra_fila_de_piezas:
 	push bc			;a965
@@ -3773,7 +3773,7 @@ numero_y_par:
 	ld (0d01ah),a		;b384   ; la linea de la bandera, en puntos
 	ld e,a			;b387
 	pop af			;b388
-	ld hl,0c000h		;b389   ; el mapa, 72 por 78
+	ld hl,0c000h		;b389   ; el mapa del hoyo, caracter a caracter
 	call casilla_de_un_sitio		;b38c   ; HL mas A y E
 	ld (hl),002h		;b38f
 	ld hl,0b075h		;b391
@@ -3843,7 +3843,7 @@ portada:
 	call monta_el_hoyo		;b40f   ; el primer hoyo, de fondo
 	ld bc,00280h		;b412
 	ld de,03800h		;b415
-	ld hl,0c000h		;b418   ; el mapa, 72 por 78
+	ld hl,0c000h		;b418   ; el mapa del hoyo, caracter a caracter
 	call 0005ch		;b41b   ; BIOS LDIRVM - Block transfers to VRAM from memory
 	ld hl,0af5dh		;b41e
 	ld de,0af8dh		;b421
@@ -5135,7 +5135,7 @@ pinta_el_campo:
 	call 0004dh		;be8e   ; BIOS WRTVRM - Writes data in VRAM
 	ret			;be91
 el_campo_entero:
-	ld hl,0c000h		;be92   ; el mapa, 72 por 78
+	ld hl,0c000h		;be92   ; el mapa del hoyo, caracter a caracter
 	jr $+5		;be95
 
 ; ----------------------------------------------------------------------
