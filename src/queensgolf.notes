@@ -1087,7 +1087,7 @@ C 0xAC84 las voces que suenan, un bit cada una
 C 0xAC8A lo guarda en los de repuesto
 C 0xAC8C las voces que suenan, un bit cada una
 C 0xAC90 ¿el ruido?
-C 0xAC95 ¿justo en una casilla?
+C 0xAC95 de 0 a 7
 L 0xAC9A abre_las_voces
 C 0xACA2 que voces suenan, y cual lleva ruido
 C 0xACA9 por donde va la voz A
@@ -1428,7 +1428,7 @@ C 0xB6F5 Con el registro R
 C 0xB6F8 cuanto sopla el viento, de 0 a 7
 C 0xB6FC no lo lee nadie
 L 0xB700 de_0_a_7 Con el registro R
-C 0xB702 ¿justo en una casilla?
+C 0xB702 de 0 a 7
 L 0xB705 cae_en_la_arena
 C 0xB708 por la voz B
 C 0xB70E el letrero que se pinta

@@ -2984,7 +2984,7 @@ toca:		; HL, DE y BC, las voces; A, cuales, un bit cada una
 	ld a,c			;ac8f
 	bit 3,a		;ac90   ; ¿el ruido?
 	jp nz,sin_ruido		;ac92
-	and 007h		;ac95   ; ¿justo en una casilla?
+	and 007h		;ac95   ; de 0 a 7
 	rla			;ac97
 	rla			;ac98
 	rla			;ac99
@@ -4131,7 +4131,7 @@ sortea_el_viento:		; Y la cuesta del green
 	ret			;b6ff
 de_0_a_7:		; Con el registro R
 	ld a,r		;b700
-	and 007h		;b702   ; ¿justo en una casilla?
+	and 007h		;b702   ; de 0 a 7
 	ret			;b704
 cae_en_la_arena:
 	ld de,0b061h		;b705
