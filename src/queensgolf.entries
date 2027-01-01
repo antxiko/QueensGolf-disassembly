@@ -1,0 +1,4 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8010   # INIT
+0x80E5   # vuelve aqui: 80D1 apila la direccion
+0xAD44   # la interrupcion: AC3A la cuelga de FD9F

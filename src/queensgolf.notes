@@ -1,0 +1,1897 @@
+# Notas de Queen's Golf. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 0x8010
+D 0x810A 0x812A hacia_donde_empuja_a_lo_ancho Por cada cuadrante de la bola y cada uno de los ocho vientos: 0, 1 o al reves
+D 0x812A 0x814A hacia_donde_empuja_a_lo_alto Lo mismo
+D 0x8220 0x8228 signos_del_efecto_1 Por cuadrante: si se cambia de signo cada eje
+D 0x8228 0x8230 signos_del_efecto_2 Lo mismo, para el otro lado
+D 0x8647 0x8650 cuanto_sube_cada_palo Nueve palos; el decimo es el putt
+D 0x8650 0x8659 cuanto_avanza_cada_palo
+D 0x8659 0x8661 signos_de_cada_cuadrante
+D 0x879D 0x87B5 multiplica_sin_usar Dos numeros de 16 bits. No la llama nadie
+D 0x886B 0x88B5 que_es_cada_caracter Por clases: la clase, cuantos y cuales. Arboles, rocas, fuera de limites, agua, arena y hierba alta
+D 0x8A01 0x8A39 letreros_de_como_ha_quedado "HOLEIN 1", "BIRDIE", "EAGLE", "ALBATROS", "PAR", "HOLE IN" y "HOLE OUT"
+D 0x8AA2 0x8AA3 resto_suelto_1 Un RET
+D 0x8AD5 0x8ADF fuerza_de_cada_palo Del driver al putt
+D 0x8ADF 0x8AE9 altura_de_cada_palo Cual de las otras listas
+D 0x8AE9 0x8AF1 letrero_SET_CLUB
+D 0x8AF1 0x8B05 letras_de_cada_palo W1, W3, I1, I3, I5, I7, I9, PW, SW y PT
+D 0x8B05 0x919D dibujos_de_los_caracteres
+D 0x919D 0x926D colores_de_los_primeros_caracteres
+D 0x926D 0x94ED colores_del_campo
+D 0x94ED 0x99CD piezas_del_campo 78 de 4 x 4 caracteres
+D 0x99CD 0x9C9D los_18_hoyos Cada uno, 8 x 5 piezas
+D 0x9C9D 0x9CC1 donde_esta_la_bandera Por hoyo: columna y linea, en puntos
+D 0x9CC1 0x9CE1 donde_empieza_la_vista_2 Todos ceros: no se usa
+D 0x9CE1 0x9CF3 donde_empieza_el_green_a_lo_ancho Uno por hoyo
+D 0x9CF3 0x9D05 donde_empieza_el_green_a_lo_alto Uno por hoyo
+D 0x9D05 0x9D29 donde_se_sale De donde se da el primer golpe en cada hoyo
+D 0x9D29 0x9D3B el_par Tres, cuatro o cinco: 72 en total
+D 0x9E27 0x9E2F letrero_COURSE
+D 0x9E2F 0x9E40 senos De 0 a 90 grados, en 16 partes
+D 0x9ED7 0x9EE8 senos_mas_finos Lo mismo, con 255 de tope
+D 0x9EE8 0x9EF7 colores_de_los_sprites
+D 0x9EF7 0x9F17 donde_va_la_flecha_a_lo_ancho 32 direcciones
+D 0x9F17 0x9F37 donde_va_la_flecha_a_lo_alto 32 direcciones
+D 0x9F37 0xA057 dibujos_de_la_flecha Un cuarto: los otros tres salen dandoles la vuelta
+D 0xA057 0xA0F7 dibujos_de_la_bola_y_la_bandera
+D 0xA0F7 0xA115 donde_va_la_golfista Sus cinco sprites y el palo en cada postura
+D 0xA115 0xA755 dibujos_de_la_golfista Diez posturas de 160 bytes
+D 0xA853 0xA85B letrero_SHOOT
+D 0xAAC0 0xAAC8 flecha_del_viento_y_del_green
+D 0xAAC8 0xAAD0 donde_va_esa_flecha
+D 0xAD40 0xAD44 que_voces_suenan_sin_usar LD A,(E408); RET. No la llama nadie
+D 0xAF00 0xAF20 dos_trozos_sin_usar Abren el ruido de una voz. No los llama nadie
+D 0xAF20 0xAF38 tonos Doce notas; las octavas, dividiendo por dos
+D 0xAF5D 0xAFE9 musica_de_la_portada Tres voces
+D 0xAFE9 0xAFF3 ruido_del_golpe
+D 0xAFF3 0xB041 ruido_de_la_bola_en_el_aire
+D 0xB041 0xB04B ruido_de_elegir
+D 0xB04B 0xB055 ruido_de_las_rocas
+D 0xB055 0xB061 ruido_del_agua
+D 0xB061 0xB06B ruido_de_la_arena
+D 0xB06B 0xB075 ruido_de_los_arboles
+D 0xB075 0xB0C6 musica_de_otro_hoyo Tres voces
+D 0xB0C6 0xB0FB musica_de_hoyo_bajo_par Voces A y B
+D 0xB0FB 0xB109 ruido_de_entrar
+D 0xB109 0xB11E musica_de_hoyo_bajo_par_C
+D 0xB11E 0xB132 ruido_del_palo
+D 0xB132 0xB143 ruido_de_rodar
+D 0xB143 0xB170 musica_de_par Tres voces
+D 0xB170 0xB185 musica_de_sobre_par Tres voces
+D 0xB19A 0xB1A2 registros_del_video Los ocho, para SCREEN 2
+D 0xB290 0xB291 fuera D1h: un sprite que no se ve
+D 0xB3CE 0xB3F0 letreros_del_marcador "PAR", "P1", "P2" y "CLUB"
+D 0xB3F0 0xB404 recuadros_del_marcador
+D 0xB462 0xB4C7 rotulo_GOLF Columna y linea de cada bola
+D 0xB4C7 0xB4E9 letreros_de_la_portada "COPYRIGHT 1984 BY ASCII" y "QUEEN'S"
+D 0xB66B 0xB6DE letreros_del_menu_y_de_la_cinta "GOLF", "FOUND", "NORMAL PLAY", "COURSE LOAD", "ONE PLAYER", "TWO PLAYER", "TAPE SET", "NOW READING", "TAPE READ ERROR"...
+D 0xB71B 0xB723 letrero_BUNKER
+D 0xB78B 0xB793 letrero_OB "OB OB"
+D 0xB8F0 0xB8F8 letrero_POND
+D 0xBB07 0xBB3A letreros_de_la_tarjeta "YOUR SCORE", "PAR", "P1", "P2", "36", "PUSH BUTTON" y "POINT NOW"
+D 0xBC7A 0xBCAF letreros_del_final "YOUR TOTAL SCORE", "HI-SCORE", "PLAYER-1", "PLAYER-2" y "PLAY OUT"
+D 0xBDAB 0xBDB7 recuadro_del_palo Para el putt y para los demas
+D 0xBE97 0xBE9A resto_suelto_2
+D 0xBEE3 0xBF06 vista_intermedia_sin_usar Miraba si la bola cabia en la vista 2. Un salto pasa por encima
+D 0xBF92 0xC000 relleno 84h y 00h
+L 0x8010 inicio
+L 0x8019 otra_partida
+C 0x8019 el menu
+L 0x801C otro_hoyo
+C 0x801C su plano, su bandera y su par
+C 0x801F y su viento
+L 0x8022 otro_golpe
+C 0x8022 a cero
+C 0x8023 1, fuera de limites: repite
+C 0x8026 Juega el que esta mas lejos
+C 0x802C el campo, con la vista que toque
+C 0x802F La de cada uno y su sombra
+C 0x8032 si ya lleva 99, se retira
+C 0x8035 1, la bola ha entrado
+C 0x8038 ¿ha entrado?
+C 0x803C el palo
+C 0x803F la direccion
+C 0x8042 el viento o la cuesta
+C 0x8045 el golpe
+C 0x8048 el palo: 0 a 9
+C 0x804B con el putt no vuela
+C 0x8052 silencio
+C 0x8055 1, fuera de limites: repite
+C 0x8058 ¿fuera de limites?
+C 0x8060 por la voz B
+L 0x8063 rueda_la_bola
+C 0x8066 1, fuera de limites: repite
+C 0x8069 ¿fuera de limites?
+L 0x8071 ha_entrado
+C 0x8071 a cero
+C 0x8072 1, la bola ha entrado
+C 0x8075 1, el primero ha acabado el hoyo
+C 0x8078 el otro jugador sigue?
+C 0x807D cuantos juegan
+C 0x8080 ¿juega uno solo?
+C 0x8084 1, el segundo ha acabado el hoyo
+C 0x8087 ¿ha acabado el segundo?
+L 0x808C hoyo_acabado
+C 0x808C la tarjeta
+C 0x808F el hoyo, de 1 a 18
+C 0x8092 los 18?
+C 0x8097 el total
+L 0x809D que_empuja_a_la_bola El viento; en el green y con el putt, la cuesta
+C 0x809D a quien le toca
+C 0x80A0 ¿el primero?
+C 0x80A4 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+L 0x80A9 el_del_segundo
+C 0x80A9 a que distancia ve el campo el segundo
+L 0x80AC en_el_green
+C 0x80B0 el palo: 0 a 9
+C 0x80B3 ¿el putt?
+C 0x80B7 hacia donde cae el green, de 1 a 8
+C 0x80BA hacia donde empuja el viento, o la cuesta
+C 0x80BD cuanto cae el green, de 1 a 4
+C 0x80C0 cuanto empuja
+L 0x80C5 el_viento
+C 0x80C5 hacia donde sopla el viento, de 1 a 8
+C 0x80C8 hacia donde empuja el viento, o la cuesta
+C 0x80CB cuanto sopla el viento, de 0 a 7
+C 0x80CE cuanto empuja
+L 0x80D1 a_lo_ancho
+C 0x80D1 hacia donde empuja a lo ancho
+C 0x80D4 Cuadrante de la bola y direccion del viento
+C 0x80E1 a favor
+L 0x80E5 a_lo_alto Se llega por la direccion que se dejo en la pila
+C 0x80E5 hacia donde empuja a lo alto
+C 0x80E8 Cuadrante de la bola y direccion del viento
+L 0x80F5 mira_la_tabla_del_viento Cuadrante de la bola y direccion del viento
+C 0x80F8 sin acarreo, para restar
+C 0x80FB el cuadrante hacia donde va la bola
+L 0x80FF otra_fila
+C 0x80FF ocho por cuadrante
+C 0x8102 hacia donde empuja el viento, o la cuesta
+L 0x814A empuja_a_favor
+C 0x814A cuanto empuja
+C 0x8150 lo que empuja a lo ancho
+L 0x8154 empuja_a_favor_2
+C 0x8154 cuanto empuja
+C 0x815A lo que empuja a lo alto
+L 0x815E empuja_en_contra
+C 0x815E cuanto empuja
+C 0x8164 al reves
+C 0x8167 lo que empuja a lo ancho
+L 0x816B empuja_en_contra_2
+C 0x816B cuanto empuja
+C 0x8171 al reves
+C 0x8174 lo que empuja a lo alto
+L 0x8178 no_empuja
+C 0x817B lo que empuja a lo ancho
+L 0x817F no_empuja_2
+C 0x8182 lo que empuja a lo alto
+L 0x8186 pon_el_efecto De la velocidad de un eje sale un empujon en el otro
+C 0x8186 la velocidad a lo ancho
+C 0x8189 De la velocidad
+C 0x818C el efecto, a lo ancho
+C 0x818F la velocidad a lo alto
+C 0x8192 De la velocidad
+C 0x8195 el efecto, a lo alto
+C 0x8198 signos del efecto 2
+C 0x819B el efecto: FFh, a la izquierda; 1, a la derecha
+C 0x819E ¿sin efecto?
+C 0x81A3 signos del efecto 1
+L 0x81A6 signos_por_cuadrante
+C 0x81A6 el cuadrante hacia donde va la bola
+C 0x81B6 el efecto, a lo alto
+C 0x81B9 al reves
+C 0x81BC el efecto, a lo alto
+L 0x81BF el_otro_signo
+C 0x81C6 el efecto, a lo ancho
+C 0x81C9 al reves
+C 0x81CC el efecto, a lo ancho
+L 0x81CF suma_el_efecto
+C 0x81CF el efecto: FFh, a la izquierda; 1, a la derecha
+C 0x81D2 ¿sin efecto?
+C 0x81D4 el efecto, a lo alto
+C 0x81D8 el efecto, a lo ancho
+C 0x81DB el cuadrante hacia donde va la bola
+C 0x81DE ¿el cuadrante 1?
+L 0x81E7 tercer_cuadrante
+L 0x81F3 cuarto_cuadrante
+L 0x81FA a_los_dos_ejes
+C 0x81FB lo que empuja a lo ancho
+C 0x81FF lo que empuja a lo ancho
+C 0x8203 lo que empuja a lo alto
+C 0x8207 lo que empuja a lo alto
+L 0x820B un_veinticincoavo De la velocidad
+C 0x820E 25
+C 0x8210 HL entre C
+L 0x8216 cambia_el_signo_de_DE
+C 0x8217 al reves
+L 0x821C cambia_el_signo_de_HL
+C 0x821C al reves
+L 0x8230 pinta_las_bolas La de cada uno y su sombra
+C 0x8230 cuantos juegan
+C 0x8233 ¿juega uno solo?
+C 0x8237 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0x823B a que distancia ve el campo el segundo
+C 0x823F a quien le toca
+C 0x8242 ¿el primero?
+C 0x8246 a que distancia ve el campo el segundo
+C 0x824A a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+L 0x824E la_del_otro
+C 0x824E a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x8252 el jugador: a que distancia ve el campo
+C 0x8258 el jugador: ha acabado?
+C 0x825F el jugador: su bola, a lo ancho
+C 0x8262 el jugador: su bola, a lo ancho
+C 0x8265 el jugador: su bola, a lo alto
+C 0x8268 el jugador: su bola, a lo alto
+C 0x826C el jugador: su bola, a lo ancho
+C 0x826F el jugador: su bola, a lo ancho
+C 0x8279 el jugador: su bola, a lo alto
+C 0x827C el jugador: su bola, a lo alto
+L 0x8285 segun_la_vista
+C 0x828E De sitio en el campo a puntos de la pantalla
+L 0x8293 con_la_vista_2
+L 0x8299 con_la_vista_del_green
+L 0x829F no_se_ve
+C 0x829F empieza en 208
+C 0x82A1 la linea de la bola en la pantalla
+L 0x82A4 ponla
+L 0x82AC la_del_que_juega
+C 0x82AC a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x82AF ¿en el green?
+C 0x82B3 ¿la vista 2?
+C 0x82B7 donde se ve
+C 0x82BA la columna de la bola, en puntos
+C 0x82BD la columna de la bola en la pantalla
+C 0x82C0 la linea de la bola, en puntos
+C 0x82C3 la linea de la bola en la pantalla
+L 0x82C8 vista_2
+C 0x82C8 donde esta la bola, a lo ancho
+C 0x82CC donde esta la bola, a lo alto
+L 0x82D4 vista_del_green
+C 0x82D4 donde esta la bola, a lo ancho
+C 0x82D8 donde esta la bola, a lo alto
+L 0x82DE altura_y_sombra
+C 0x82DF la altura de la bola
+C 0x82E5 el dibujo del sprite 24
+C 0x82E8 a quien le toca
+C 0x82EB ¿el primero?
+C 0x82ED Cuanto mas alta, mas grande
+C 0x82EF el dibujo del sprite 24
+C 0x82F2 Cuanto mas alta, mas grande
+L 0x82F4 bola_en_el_suelo
+C 0x82F6 el dibujo del sprite 24
+C 0x82F9 a quien le toca
+C 0x82FC ¿el primero?
+C 0x8300 el dibujo del sprite 24
+L 0x8305 tamano_segun_la_altura Cuanto mas alta, mas grande
+C 0x8305 la altura de la bola
+C 0x830A ¿por encima de los arboles?
+C 0x830E un poco mas grande
+C 0x831A la mas grande
+L 0x8322 pon_los_sprites_de_la_bola
+C 0x8322 la linea de la bola en la pantalla
+C 0x8325 el centro de la bola
+C 0x832A la columna de la bola en la pantalla
+C 0x833A la linea de la sombra
+C 0x8343 la columna de la sombra
+L 0x8351 de_campo_a_vista_2
+C 0x8352 donde empieza la vista 2
+C 0x8355 lo que se ve de la vista
+C 0x835B la columna de la bola en la pantalla
+C 0x8362 lo que se ve de la vista
+C 0x8368 la linea de la bola en la pantalla
+L 0x836C de_campo_a_green
+C 0x836D donde empieza el green a lo ancho
+C 0x8370 lo que se ve de la vista
+C 0x8376 la columna de la bola en la pantalla
+C 0x837A donde empieza el green a lo alto
+C 0x837D lo que se ve de la vista
+C 0x8383 la linea de la bola en la pantalla
+L 0x8387 resta_donde_empieza
+C 0x8388 el hoyo, de 1 a 18
+C 0x8390 el borde de la vista, en este hoyo
+C 0x8392 32 unidades por punto
+C 0x8394 H por E
+C 0x839A sin acarreo, para restar
+C 0x839B lo que queda desde ahi
+L 0x839E donde_va_la_sombra
+C 0x83A5 un decimo de la altura
+C 0x83A7 HL entre C
+L 0x83B0 sin_sombra
+C 0x83B0 empieza en 208
+L 0x83B2 apunta_la_sombra
+C 0x83B2 la linea de la sombra
+C 0x83B5 entre 2
+C 0x83B7 la columna de la bola en la pantalla
+C 0x83BD la columna de la sombra
+L 0x83C1 entre_cuatro
+L 0x83C5 entre_dieciseis
+L 0x83C7 divide_y_coge_lo_bajo
+C 0x83C7 HL entre C
+L 0x83CC entre_treinta_y_dos De sitio en el campo a puntos de la pantalla
+C 0x83CD 32 unidades por punto
+C 0x83CF HL entre C
+C 0x83D3 la columna de la bola en la pantalla
+C 0x83D7 HL entre C
+C 0x83DB la linea de la bola en la pantalla
+L 0x83DF vuela_la_bola
+C 0x83E2 por la voz B
+C 0x83E5 entre 200
+C 0x83E7 cuanto avanza
+C 0x83EA HL, la lista; C, entre cuanto
+C 0x83ED la velocidad hacia delante
+C 0x83F0 entre 100
+C 0x83F2 cuanto sube
+C 0x83F5 HL, la lista; C, entre cuanto
+C 0x83F8 la velocidad hacia arriba
+C 0x83FB Segun la direccion, con un poco de azar
+L 0x83FE sigue_en_el_aire
+C 0x8404 donde esta la bola, a lo ancho
+C 0x8407 el paso a lo ancho, con signo
+C 0x840C donde esta la bola, a lo ancho
+C 0x840F donde esta la bola, a lo alto
+C 0x8412 el paso a lo alto, con signo
+C 0x8417 donde esta la bola, a lo alto
+C 0x841A la altura de la bola
+C 0x841D la velocidad hacia arriba
+C 0x8420 cada paso, un poco menos hacia arriba
+C 0x8421 la velocidad hacia arriba
+C 0x8424 un cuarto de la velocidad, a la altura
+C 0x8428 la altura de la bola
+C 0x8429 la altura de la bola
+C 0x842C pierde casi nada por cuadro
+C 0x842F H y L, cuanto queda de cada 256
+C 0x8435 1, se ha salido del campo; 2, acaba de chocar
+C 0x8438 ¿se ha salido?
+C 0x843C donde se ve
+C 0x843F La de cada uno y su sombra
+C 0x8442 D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+C 0x8446 ¿4?
+L 0x8450 choca_en_el_aire
+C 0x8450 1, se ha salido del campo; 2, acaba de chocar
+C 0x8453 ¿acaba de chocar?
+L 0x845C ya_habia_chocado
+C 0x845C a cero
+C 0x845D 1, se ha salido del campo; 2, acaba de chocar
+L 0x8462 fuera_de_limites
+C 0x8462 "OB", y un golpe mas
+C 0x8465 empieza en 1
+C 0x8467 1, fuera de limites: repite
+L 0x846C espera_y_mira_la_altura
+C 0x846C un momento
+C 0x846F un momento
+C 0x8472 la altura de la bola
+C 0x8475 por debajo del suelo: ha caido
+L 0x847C ha_caido
+C 0x847E 1, se ha salido del campo; 2, acaba de chocar
+L 0x8482 fuerza_por_lista HL, la lista; C, entre cuanto
+C 0x8482 cuanto levanta la bola ese palo
+C 0x848A la fuerza del golpe
+C 0x848E H por E
+C 0x8491 HL entre C
+L 0x8496 reparte_la_velocidad Segun la direccion, con un poco de azar
+C 0x8496 la parte a lo ancho de esa direccion
+C 0x849D Con el putt, nada
+C 0x84A1 la velocidad a lo ancho
+C 0x84A4 la parte a lo alto de esa direccion
+C 0x84AB Con el putt, nada
+C 0x84AF la velocidad a lo alto
+C 0x84B2 Otro cuadrante
+C 0x84B8 De la velocidad de un eje sale un empujon en el otro
+L 0x84BC por_el_seno
+C 0x84BC la velocidad hacia delante
+C 0x84C0 H por E
+C 0x84C5 HL entre C
+L 0x84CB frena_y_empuja
+C 0x84CB la velocidad hacia arriba
+C 0x84CE uno de cada cuatro pasos
+C 0x84D2 entre 2
+C 0x84D6 lo que empuja a lo ancho
+C 0x84D9 la velocidad a lo ancho
+C 0x84DE la velocidad a lo ancho
+C 0x84E1 lo que empuja a lo alto
+C 0x84E4 la velocidad a lo alto
+C 0x84E9 la velocidad a lo alto
+C 0x84EC Otro cuadrante
+L 0x84EF paso_de_la_bola
+C 0x84F1 la velocidad a lo ancho
+C 0x84F4 sin perder el signo
+C 0x84F7 lo que avanza a lo ancho
+C 0x84FA la velocidad a lo alto
+C 0x84FD sin perder el signo
+C 0x8500 lo que avanza a lo alto
+L 0x8504 divide_con_signo
+C 0x8508 al reves
+C 0x850B HL entre C
+C 0x8510 al reves
+L 0x8514 es_positivo
+C 0x8514 HL entre C
+L 0x851A frena_por_igual El eje mas rapido pierde mas
+C 0x851A la velocidad a lo ancho, para comparar
+C 0x851E la velocidad a lo alto, para comparar
+C 0x8522 cual es mayor
+C 0x8526 la velocidad a lo alto
+C 0x852D la velocidad a lo alto
+C 0x8535 la velocidad a lo ancho
+L 0x8539 al_reves
+C 0x853D la velocidad a lo ancho
+C 0x8544 la velocidad a lo ancho
+C 0x854C la velocidad a lo alto
+L 0x8550 frena H y L, cuanto queda de cada 256
+C 0x8551 la velocidad a lo ancho
+C 0x8558 la velocidad a lo ancho
+C 0x855C la velocidad a lo alto
+C 0x8563 la velocidad a lo alto
+L 0x8567 por_un_tanto
+C 0x8568 H por E
+C 0x856C HL entre C
+L 0x8572 pon_los_signos
+C 0x8572 signos de cada cuadrante
+C 0x8575 el cuadrante hacia donde va la bola
+C 0x857C por 2
+C 0x857F lo que avanza a lo ancho
+C 0x8586 el paso a lo ancho, con signo
+C 0x858B lo que avanza a lo alto
+C 0x8592 el paso a lo alto, con signo
+L 0x8597 con_su_signo
+C 0x859B al reves
+L 0x85A0 si_cambia_de_sentido Otro cuadrante
+C 0x85A0 la velocidad a lo ancho
+C 0x85A3 se ha pasado de cero?
+C 0x85AB al reves
+C 0x85AE la velocidad a lo ancho
+C 0x85B1 el cuadrante hacia donde va la bola
+L 0x85BB el_de_al_lado
+L 0x85BC apunta_el_cuadrante
+C 0x85BC el cuadrante hacia donde va la bola
+C 0x85C2 El viento; en el green y con el putt, la cuesta
+L 0x85C8 y_a_lo_alto
+C 0x85C8 la velocidad a lo alto
+C 0x85D2 al reves
+C 0x85D5 la velocidad a lo alto
+C 0x85D8 el cuadrante hacia donde va la bola
+C 0x85DB el cuadrante de enfrente
+C 0x85DE el cuadrante hacia donde va la bola
+C 0x85E4 El viento; en el green y con el putt, la cuesta
+L 0x85EB cuando_parar
+C 0x85EB la parte a lo ancho de esa direccion
+C 0x85EE la velocidad a lo ancho
+C 0x85F1 la velocidad a lo ancho, para comparar
+C 0x85F5 la velocidad a lo alto
+C 0x85F8 la velocidad a lo alto, para comparar
+C 0x85FB la mayor de las dos
+C 0x85FE la parte a lo alto de esa direccion
+L 0x8601 por_la_mayor
+C 0x8601 la parte a lo alto de esa direccion
+C 0x8604 H por E
+C 0x8609 HL entre C
+C 0x860D como poco, diez
+C 0x8611 empieza en 10
+L 0x8613 apunta_cuando
+C 0x8613 cuando se para la bola, o cual es mayor
+L 0x8617 cambia_de_signo
+C 0x861D cero menos HL
+L 0x8621 un_poco_de_azar Con el putt, nada
+C 0x8622 el palo: 0 a 9
+C 0x8625 ¿el putt?
+L 0x862E del_registro_R
+C 0x8630 los cinco bits de arriba
+C 0x8632 entre 32
+C 0x8640 o para el otro lado
+L 0x8644 ponlo
+L 0x8661 rueda
+C 0x8661 a cero
+C 0x8662 la altura de la bola
+C 0x8665 donde se ve
+C 0x8668 el palo: 0 a 9
+C 0x866B ¿el putt?
+C 0x866F la fuerza del golpe
+C 0x8672 la velocidad hacia delante
+C 0x8675 Segun la direccion, con un poco de azar
+L 0x8678 sigue_rodando
+C 0x867B a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x867E ¿en el green?
+L 0x8685 un_paso_rodando
+C 0x868B el paso a lo ancho, con signo
+C 0x868E donde esta la bola, a lo ancho
+C 0x8693 donde esta la bola, a lo ancho
+C 0x8696 el paso a lo alto, con signo
+C 0x8699 donde esta la bola, a lo alto
+C 0x869E donde esta la bola, a lo alto
+C 0x86A4 donde se ve
+C 0x86A7 La de cada uno y su sombra
+C 0x86AA 1, se ha salido del campo; 2, acaba de chocar
+C 0x86AD ¿se ha salido?
+C 0x86B1 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x86B4 ¿en el green?
+C 0x86B8 un momento
+L 0x86BB mira_si_entra
+C 0x86BB un momento
+C 0x86BE la velocidad a lo ancho
+C 0x86C1 demasiado deprisa, se la salta
+C 0x86C9 la velocidad a lo alto
+C 0x86D4 esta encima?
+C 0x86D7 1, la bola ha entrado
+C 0x86DA ¿ha entrado?
+L 0x86DD frena_la_hierba
+C 0x86DD en la calle pierde poco
+C 0x86E0 El eje mas rapido pierde mas
+C 0x86E3 D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+C 0x86E7 ¿4?
+L 0x86FC choca_rodando
+C 0x86FC 1, se ha salido del campo; 2, acaba de chocar
+C 0x86FF ¿acaba de chocar?
+L 0x8708 ya_habia_chocado_2
+C 0x8708 a cero
+C 0x8709 1, se ha salido del campo; 2, acaba de chocar
+L 0x870E fuera_rodando
+C 0x870E "OB", y un golpe mas
+L 0x8713 al_agua
+C 0x8713 "POND": un golpe mas, y sale de la orilla
+L 0x8718 a_la_arena
+L 0x871D repite_el_golpe
+C 0x871D empieza en 1
+C 0x871F 1, fuera de limites: repite
+L 0x8724 se_para
+C 0x8724 cuando se para la bola, o cual es mayor
+C 0x8727 la velocidad a lo ancho
+C 0x872A mas despacio que eso, se para
+C 0x872E la velocidad a lo alto
+C 0x8735 D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+C 0x8739 si se para en las rocas
+C 0x8741 un rato
+L 0x8744 quieta
+C 0x8744 a cero
+C 0x8745 1, se ha salido del campo; 2, acaba de chocar
+C 0x8748 silencio
+L 0x874C paso_rodando
+C 0x874C la velocidad a lo ancho
+C 0x8751 sin perder el signo
+C 0x8754 lo que avanza a lo ancho
+C 0x8757 la velocidad a lo alto
+C 0x875A sin perder el signo
+C 0x875D lo que avanza a lo alto
+L 0x8761 suma_la_cuesta
+C 0x8761 lo que avanza a lo ancho
+C 0x8764 lo que empuja a lo ancho
+C 0x8769 lo que avanza a lo ancho
+C 0x876C lo que avanza a lo alto
+C 0x876F lo que empuja a lo alto
+C 0x8774 lo que avanza a lo alto
+L 0x8778 a_la_mitad
+C 0x877A lo que avanza a lo ancho
+C 0x877D sin perder el signo
+C 0x8780 lo que avanza a lo ancho
+C 0x8783 lo que avanza a lo alto
+C 0x8786 sin perder el signo
+C 0x8789 lo que avanza a lo alto
+L 0x878D multiplica H por E
+L 0x8794 otro_bit
+C 0x8794 por 2
+L 0x8798 siguiente_bit
+L 0x87B5 divide HL entre C
+L 0x87BA otro_bit_2
+L 0x87C2 cabe
+L 0x87C5 no_cabe
+C 0x87C6 ocho veces
+L 0x87CD raiz_cuadrada De HL
+L 0x87D2 otra_resta
+C 0x87D2 quita 1, 3, 5, 7...
+C 0x87DA y cuenta cuantas
+L 0x87DD ya_esta
+L 0x87E1 que_pisa_la_bola D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+C 0x87E1 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x87E4 ¿en el green?
+C 0x87E8 la linea de la bola, en puntos
+C 0x87EC la columna de la bola, en puntos
+C 0x87EF el mapa, 72 por 78
+C 0x87F2 HL mas A y E
+C 0x87F6 el caracter que hay debajo de la bola
+C 0x87FB la altura de la bola
+C 0x87FE ¿por debajo del suelo?
+C 0x8802 por encima de todo
+C 0x8808 es de esas?
+C 0x880E es de esas?
+C 0x8817 es de esas?
+C 0x881D es de esas?
+C 0x8823 los arboles, no siempre
+C 0x8829 que es cada caracter
+C 0x882C es de esas?
+L 0x882F cerca_del_suelo
+C 0x882F la altura de la bola
+C 0x8832 ¿en el suelo?
+L 0x8835 en_el_suelo
+C 0x8838 las tres clases de abajo
+L 0x883B otra_clase
+C 0x883B es de esas?
+C 0x8840 el caracter que hay debajo de la bola
+C 0x8847 entre el primero...
+C 0x884B ...y el ultimo
+L 0x8850 en_el_green_no_hay_nada
+L 0x8853 mira_una_clase
+C 0x8858 el caracter que hay debajo de la bola
+L 0x885B otro_caracter
+C 0x885C un caracter de la clase
+C 0x885D es ese?
+L 0x8866 es_de_esa
+L 0x88B5 si_se_sale_del_campo
+C 0x88B5 donde esta la bola, a lo ancho
+C 0x88B8 256 puntos
+L 0x88C2 a_lo_alto_2
+C 0x88C2 donde esta la bola, a lo alto
+C 0x88C5 160 puntos
+L 0x88CD se_ha_salido
+C 0x88CD empieza en 1
+C 0x88CF 1, se ha salido del campo; 2, acaba de chocar
+C 0x88D2 empieza en 208
+C 0x88D4 la linea de la bola en la pantalla
+L 0x88DA que_vista_toca
+C 0x88DA El green, si esta cerca; si no, el campo entero
+C 0x88DD a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0x88E0 a quien le toca
+C 0x88E3 ¿el primero?
+C 0x88E7 a que distancia ve el campo el segundo
+L 0x88EA cambia_la_vista
+C 0x88EA a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x88ED a que distancia ve el campo el segundo
+L 0x88F4 la_misma_vista
+C 0x88F5 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+L 0x88F9 ha_entrado_en_el_hoyo
+C 0x88F9 la columna de la bandera, en puntos
+C 0x88FC donde esta la bola, a lo ancho
+C 0x8900 a lo ancho
+C 0x8904 la linea de la bandera, en puntos
+C 0x8907 donde esta la bola, a lo alto
+C 0x890B y a lo alto
+C 0x890F empieza en 1
+C 0x8911 1, la bola ha entrado
+C 0x8914 donde esta la bola del primero, a lo ancho
+C 0x8918 a quien le toca
+C 0x891B ¿el primero?
+C 0x891F donde esta la bola del segundo, a lo ancho
+L 0x8923 deja_la_bola_en_el_hoyo
+C 0x8923 32 unidades por punto
+C 0x8925 la columna de la bandera, en puntos
+C 0x8929 H por E
+C 0x8932 la linea de la bandera, en puntos
+C 0x8936 H por E
+C 0x8942 por la voz B
+C 0x8945 empieza en 208
+C 0x8947 la linea de la bola en la pantalla
+L 0x894D apunta_los_golpes En la tarjeta, y el letrero de como ha quedado
+C 0x894D los golpes del primero en este hoyo
+C 0x8950 la tarjeta del primero
+C 0x8953 a quien le toca
+C 0x8956 ¿el primero?
+C 0x895A los golpes del segundo en este hoyo
+C 0x895D la tarjeta del segundo
+L 0x8960 en_su_casilla
+C 0x8960 el hoyo, de 1 a 18
+C 0x8969 mas de 99, 99
+L 0x896F escribela
+C 0x8976 1, la bola ha entrado
+C 0x8979 ¿ha entrado?
+C 0x8987 la musica
+L 0x898F mira_el_par
+C 0x8990 letreros de como ha quedado
+C 0x8993 hoyo en uno
+C 0x8998 el par
+L 0x89A8 otro_letrero
+L 0x89AB musica_de_lujo
+C 0x89B5 la musica
+L 0x89B9 ponlo_y_espera
+C 0x89B9 el letrero que se pinta
+C 0x89BC tres veces
+C 0x89BF un rato
+C 0x89C2 un rato
+L 0x89C6 sobre_par
+C 0x89CF la musica
+L 0x89D7 justo_el_par
+C 0x89E0 la musica
+L 0x89E8 cerca_del_agujero
+C 0x89E9 32 unidades por punto
+C 0x89EC H por E
+C 0x89EF menos de un punto
+L 0x8A39 elige_el_palo
+C 0x8A39 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0x8A3C a quien le toca
+C 0x8A3F ¿el primero?
+C 0x8A43 a que distancia ve el campo el segundo
+L 0x8A46 en_el_green_el_putt
+C 0x8A46 el par
+C 0x8A4B empieza en 9
+C 0x8A4D el palo: 0 a 9
+L 0x8A52 el_que_quiera
+C 0x8A54 el palo: 0 a 9
+C 0x8A57 letrero SET CLUB
+C 0x8A5A el letrero que se pinta
+C 0x8A5D tres veces
+C 0x8A63 por la voz B
+L 0x8A66 ensena_el_palo
+C 0x8A66 Su fuerza, su altura y sus letras
+L 0x8A69 mira_la_palanca_del_palo
+C 0x8A69 A: 0, el boton; FFh, nada; o la direccion
+C 0x8A6C mientras, la bola parpadea
+L 0x8A7B el_siguiente
+C 0x8A7B el palo: 0 a 9
+L 0x8A87 el_de_antes
+C 0x8A87 el palo: 0 a 9
+C 0x8A8F empieza en 9
+L 0x8A91 apunta_el_palo
+C 0x8A91 el palo: 0 a 9
+L 0x8A97 espera_entre_palos
+C 0x8A97 mientras, la bola parpadea
+L 0x8AA3 pon_el_palo Su fuerza, su altura y sus letras
+C 0x8AA3 el palo: 0 a 9
+C 0x8AA9 fuerza de cada palo
+C 0x8AAE la fuerza del golpe
+C 0x8AB1 altura de cada palo
+C 0x8AB6 cuanto levanta la bola ese palo
+C 0x8AB9 el palo: 0 a 9
+C 0x8AC1 letras de cada palo
+C 0x8AC8 el dibujo del sprite 22
+L 0x9D3B elige_la_direccion
+C 0x9D3B La de cada uno y su sombra
+C 0x9D3E letrero COURSE
+C 0x9D41 el letrero que se pinta
+C 0x9D44 tres veces
+C 0x9D4A por la voz B
+C 0x9D4D a cero
+C 0x9D4E hacia donde apunta, de 1 a 64
+L 0x9D53 mira_la_palanca_de_la_flecha
+C 0x9D53 A: 0, el boton; FFh, nada; o la direccion
+C 0x9D56 mientras, la bola parpadea
+L 0x9D68 hacia_un_lado
+C 0x9D68 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x9D6B ¿en el green?
+L 0x9D72 uno_menos
+L 0x9D77 resta_uno
+C 0x9D77 hacia donde apunta, de 1 a 64
+L 0x9D81 hacia_el_otro
+C 0x9D81 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x9D84 ¿en el green?
+L 0x9D8B uno_mas
+L 0x9D90 suma_uno
+C 0x9D90 hacia donde apunta, de 1 a 64
+L 0x9D9A apunta_la_direccion
+C 0x9D9A hacia donde apunta, de 1 a 64
+C 0x9D9D a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0x9DA0 ¿en el green?
+C 0x9DA4 Una cruz alrededor de la bola
+L 0x9DAC con_la_flecha
+L 0x9DB2 espera_entre_direcciones
+C 0x9DB2 mientras, la bola parpadea
+L 0x9DBC saca_seno_y_coseno
+C 0x9DBE senos
+C 0x9DC2 hacia donde apunta, de 1 a 64
+L 0x9DC6 que_cuadrante
+C 0x9DC7 16 direcciones cada cuadrante
+L 0x9DCF cuadrante
+C 0x9DD0 el cuadrante hacia donde va la bola
+L 0x9DE1 lee_los_senos
+C 0x9DE3 la parte a lo ancho de esa direccion
+C 0x9DED la parte a lo alto de esa direccion
+L 0x9DF1 pinta_la_flecha
+C 0x9DF1 donde va la flecha a lo alto
+C 0x9DF7 linea y columna
+C 0x9DFA donde va la flecha a lo ancho
+C 0x9E00 linea y columna
+C 0x9E05 hacia donde apunta, de 1 a 64
+C 0x9E09 entre 2
+C 0x9E10 el dibujo del sprite 24
+L 0x9E17 lee_su_sitio
+C 0x9E17 hacia donde apunta, de 1 a 64
+C 0x9E1B entre 2
+L 0x9E40 apunta_en_el_green Una cruz alrededor de la bola
+C 0x9E40 hacia donde apunta, de 1 a 64
+C 0x9E44 de que cuadrante es la flecha
+C 0x9E4D de que cuadrante es la flecha
+L 0x9E56 cuadrante_2
+C 0x9E58 es de mas alla
+C 0x9E5C con que signos
+L 0x9E65 cuadrante_3
+C 0x9E6C 32 bytes
+L 0x9E74 cuadrante_4
+L 0x9E7D mide
+C 0x9E84 cambia de signo
+L 0x9E86 positivo
+C 0x9E8D cambia de signo
+L 0x9E8F positivo_2
+C 0x9E96 de que cuadrante es la flecha
+C 0x9E9E cambia de signo
+L 0x9EA0 pon_la_columna
+C 0x9EA3 el dibujo del sprite 24
+C 0x9EAD de que cuadrante es la flecha
+C 0x9EB5 cambia de signo
+L 0x9EB7 pon_la_linea
+C 0x9EB9 el dibujo del sprite 24
+L 0x9EC6 seno_fino
+C 0x9EC6 senos mas finos
+C 0x9ED2 H por E
+L 0xA755 da_el_golpe El palo sube y baja solo: la fuerza es donde este al apretar
+C 0xA755 La de cada uno y su sombra
+C 0xA75B el letrero que se pinta
+C 0xA75E tres veces
+C 0xA764 por la voz B
+C 0xA767 empieza en 3
+C 0xA769 por donde va el palo, de 1 a 9
+L 0xA76C otra_postura
+C 0xA772 el palo: 0 a 9
+C 0xA775 ¿el putt?
+L 0xA77C mira_el_boton_del_golpe
+C 0xA77D A: 0, el boton; FFh, nada; o la direccion
+C 0xA780 mientras, la bola parpadea
+C 0xA78C 0, el palo sube; 1, baja
+C 0xA78F ¿bajando?
+C 0xA793 el palo: 0 a 9
+C 0xA796 ¿el putt?
+C 0xA79A por donde va el palo, de 1 a 9
+C 0xA79D ¿arriba, con el putt?
+L 0xA7A1 sube_el_palo
+C 0xA7A1 por donde va el palo, de 1 a 9
+C 0xA7A4 ¿arriba del todo?
+L 0xA7AB arriba_del_todo
+C 0xA7AE por la voz B
+L 0xA7B4 baja_el_palo
+C 0xA7B4 por donde va el palo, de 1 a 9
+C 0xA7B7 ¿abajo del todo?
+L 0xA7BC apunta_la_postura
+C 0xA7BC por donde va el palo, de 1 a 9
+L 0xA7C1 abajo_del_todo
+C 0xA7C1 silencio
+C 0xA7C4 empieza en 1
+L 0xA7C6 cambia_de_sentido
+C 0xA7C6 0, el palo sube; 1, baja
+L 0xA7CB golpea
+C 0xA7CB La de cada uno y su sombra
+C 0xA7CF por donde va el palo, de 1 a 9
+C 0xA7D3 la fuerza del golpe
+C 0xA7D7 H por E
+C 0xA7DA nueve partes de la fuerza del palo
+C 0xA7DC HL entre C
+C 0xA7E0 la fuerza del golpe
+L 0xA7E3 baja_y_golpea
+C 0xA7E3 por donde va el palo, de 1 a 9
+C 0xA7E7 por donde va el palo, de 1 a 9
+L 0xA7ED espera_entre_posturas
+C 0xA7F5 por donde va el palo, de 1 a 9
+C 0xA7F8 ¿ya ha pegado?
+C 0xA7FF por la voz B
+C 0xA802 el palo: 0 a 9
+C 0xA805 ¿el putt?
+C 0xA809 A: 0, el boton; FFh, nada; o la direccion
+L 0xA814 efecto_a_un_lado
+L 0xA81C sin_efecto
+C 0xA81C a cero
+L 0xA81D apunta_el_efecto
+C 0xA81D el efecto: FFh, a la izquierda; 1, a la derecha
+C 0xA820 D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+C 0xA824 en la hierba alta
+C 0xA826 Entre los arboles o en la hierba alta
+C 0xA82A Entre los arboles o en la hierba alta
+C 0xA82C en la arena
+C 0xA82E Con el sand wedge no pierde nada
+L 0xA831 pierde_un_tercio Entre los arboles o en la hierba alta
+C 0xA831 la fuerza del golpe
+C 0xA838 dos tercios
+L 0xA83C en_la_arena Con el sand wedge no pierde nada
+C 0xA83C el palo: 0 a 9
+C 0xA83F ¿el sand wedge?
+C 0xA842 la fuerza del golpe
+C 0xA849 dos quintos
+L 0xA84B cuanto_le_queda
+C 0xA84B HL entre C
+C 0xA84F la fuerza del golpe
+L 0xA85B pinta_a_la_golfista
+C 0xA85D el dibujo del sprite 24
+L 0xA863 otra_linea
+C 0xA863 los sprites van de cuatro en cuatro bytes
+C 0xA86B el dibujo del sprite 24
+L 0xA86E otra_columna
+C 0xA86E los sprites van de cuatro en cuatro bytes
+C 0xA875 el dibujo del sprite 24
+L 0xA87B otro_dibujo
+C 0xA87B los sprites van de cuatro en cuatro bytes
+C 0xA881 por donde va el palo, de 1 a 9
+C 0xA88E el dibujo del sprite 25
+C 0xA892 los sprites van de cuatro en cuatro bytes
+C 0xA898 los sprites van de cuatro en cuatro bytes
+C 0xA89B por donde va el palo, de 1 a 9
+C 0xA8A1 H por E
+L 0xA8B2 haz_las_otras_flechas De un cuarto de vuelta, las otras tres
+C 0xA8B2 dibujos de la flecha
+C 0xA8BC 288 bytes
+L 0xA8C7 otra_de_espejo
+C 0xA8CD otro dibujo de 32 bytes
+C 0xA8D0 el siguiente
+C 0xA8D2 nueve
+L 0xA8DC otra_del_reves
+C 0xA8E2 un renglon de la pantalla
+L 0xA8EA copia_del_reves_por_bloques
+L 0xA8F1 al_ultimo
+C 0xA8F6 32 bytes
+C 0xA8F9 32 bytes
+L 0xA8FF del_reves_las_dos_mitades
+C 0xA900 la mitad izquierda
+C 0xA908 y la derecha
+L 0xA90C del_reves
+L 0xA90E otro_byte
+C 0xA90E el de arriba
+C 0xA914 por 2
+C 0xA919 y el de abajo
+C 0xA91A cambiados
+L 0xA921 espejo
+L 0xA924 otro_byte_2
+C 0xA924 el de la izquierda
+C 0xA925 del reves
+C 0xA92E y el de la derecha
+C 0xA933 cambiados
+L 0xA93B dale_la_vuelta_al_byte
+L 0xA93E otro_bit_3
+C 0xA93E sale por un lado
+C 0xA93F y entra por el otro
+L 0xA946 monta_el_hoyo De piezas de 4 por 4; las del cartucho o las de la cinta
+C 0xA946 el hoyo, de 1 a 18
+C 0xA94D H por E
+C 0xA950 los 18 hoyos
+C 0xA953 1, el recorrido es el de la cinta
+C 0xA956 ¿el del cartucho?
+C 0xA959 los de la cinta
+L 0xA95C de_la_cinta_o_no
+C 0xA960 el mapa, 72 por 78
+L 0xA965 otra_fila_de_piezas
+L 0xA968 otra_pieza
+C 0xA970 H por E
+C 0xA974 piezas del campo
+L 0xA97A otra_fila_de_la_pieza
+C 0xA97E cuatro caracteres
+C 0xA980 y al renglon de abajo
+C 0xA98A vuelve arriba
+C 0xA990 la pieza siguiente
+L 0xA9A3 pinta_el_marcador
+C 0xA9A3 a quien le toca
+C 0xA9A7 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xA9B0 los golpes del primero en este hoyo
+C 0xA9B7 cuantos juegan
+C 0xA9BA ¿juega uno solo?
+C 0xA9C1 los golpes del segundo en este hoyo
+L 0xA9CA el_de_uno
+C 0xA9CB a quien le toca
+L 0xA9D7 sus_golpes
+C 0xA9DA el numero que se pinta
+C 0xA9DD empieza en 2
+C 0xA9DF con cuantas cifras
+C 0xA9E2 donde se pinta
+C 0xA9E6 con las cifras de D020
+L 0xA9F5 no_ha_acabado
+L 0xA9FB pinta_la_distancia
+C 0xA9FB el numero que se pinta
+C 0xAA03 donde se pinta
+C 0xAA06 empieza en 3
+C 0xAA08 con cuantas cifras
+C 0xAA0B con las cifras de D020
+L 0xAA0F distancia_en_metros
+C 0xAA0F a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xAA12 La raiz de la suma de los cuadrados
+C 0xAA18 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xAA1B ¿en el green?
+C 0xAA20 en el campo, el doble
+C 0xAA22 H por E
+L 0xAA26 distancia_en_el_green
+C 0xAA26 en el green, media unidad
+C 0xAA28 HL entre C
+L 0xAA2E a_quien_le_toca_2
+C 0xAA2F a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xAA33 a quien le toca
+C 0xAA36 los golpes del primero en este hoyo
+C 0xAA3D a quien le toca
+C 0xAA40 ¿el primero?
+C 0xAA44 los golpes del segundo en este hoyo
+L 0xAA4B pinta_el_viento
+C 0xAA4C el dibujo del sprite 21
+C 0xAA53 el dibujo del sprite 22
+C 0xAA60 hacia donde sopla el viento, de 1 a 8
+L 0xAA6C pinta_la_cuesta
+C 0xAA6C hacia donde cae el green, de 1 a 8
+L 0xAA76 el_recuadro
+C 0xAA81 el dibujo del sprite 21
+L 0xAA84 otro_renglon
+C 0xAA8F un renglon de la pantalla
+C 0xAA97 el dibujo del sprite 22
+C 0xAAA9 el dibujo del sprite 21
+C 0xAAB9 el dibujo del sprite 22
+L 0xAAD0 letrero_que_parpadea
+L 0xAAD2 otro_parpadeo
+C 0xAAD7 el dibujo del sprite 23
+C 0xAADF un momento
+C 0xAAE2 el letrero que se pinta
+L 0xAAF1 pinta_un_numero
+C 0xAAF1 el numero que se pinta
+C 0xAAF4 con cuantas cifras
+C 0xAAF7 ¿una cifra?
+C 0xAAFB ¿dos?
+C 0xAAFF el numero que se pinta
+L 0xAB0D dos_cifras
+L 0xAB1A saca_centenas
+L 0xAB20 saca_decenas
+L 0xAB26 saca_unidades
+L 0xAB2D saca_una_cifra
+C 0xAB2F el numero que se pinta
+L 0xAB32 otra_resta_2
+C 0xAB38 el numero que se pinta
+L 0xAB3F pinta_una_cifra
+C 0xAB3F donde se pinta
+C 0xAB48 donde se pinta
+L 0xAB4C pinta_un_cero
+L 0xAB53 parpadea_la_bola
+C 0xAB5B lo que falta para que parpadee la bola
+L 0xAB6B cuenta
+C 0xAB6B lo que falta para que parpadee la bola
+C 0xAB7B empieza en 208
+C 0xAB7D la linea de la bola en la pantalla
+L 0xAB85 enciendela
+C 0xAB85 La de cada uno y su sombra
+C 0xAB8B lo que falta para que parpadee la bola
+L 0xAB8F ya
+C 0xAB8F como si no hubiera pasado nada
+L 0xAB98 mira_las_tres_palancas
+C 0xAB9F el boton de la palanca 1
+C 0xABA7 el de la 2
+L 0xABC6 mira_la_suya A: 0, el boton; FFh, nada; o la direccion
+C 0xABC6 con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xABCF con que se juega ahora: 0 teclado, 1 y 2 mandos
+L 0xABDA boton
+L 0xABDC espera_corta
+L 0xABE1 espera_de_nueve
+C 0xABE1 un momento
+L 0xABE4 espera_de_ocho
+C 0xABE4 un momento
+C 0xABE7 un momento
+C 0xABEA un momento
+L 0xABED espera_de_cinco
+C 0xABED un momento
+C 0xABF0 un momento
+C 0xABF3 un momento
+L 0xABF6 espera_de_dos
+C 0xABF6 un momento
+L 0xABF9 espera_de_una
+L 0xABFC otra_vuelta
+L 0xAC02 a_quien_le_toca "PLAYER 1"; con 99 golpes, se retira
+C 0xAC02 el dibujo del sprite 23
+C 0xAC08 a quien le toca
+C 0xAC0B ¿el primero?
+L 0xAC12 ponlo_2
+C 0xAC13 HL, a donde; DE, que dice, hasta FFh
+C 0xAC16 un rato
+C 0xAC19 un rato
+C 0xAC1C los golpes del primero en este hoyo
+C 0xAC24 los golpes del segundo en este hoyo
+L 0xAC27 mira_si_se_retira
+C 0xAC27 los golpes del segundo en este hoyo
+C 0xAC2E por la voz B
+C 0xAC31 En la tarjeta, y el letrero de como ha quedado
+C 0xAC34 empieza en 1
+C 0xAC36 1, la bola ha entrado
+L 0xAC3A prepara_el_sonido Cuelga la interrupcion
+C 0xAC40 por donde va la voz A
+C 0xAC43 por donde va la voz A
+C 0xAC49 por donde va la voz A
+C 0xAC4A 256 bytes
+C 0xAC4C el gancho de la interrupcion
+C 0xAC53 un JP
+C 0xAC57 la voz: por donde va
+C 0xAC5A la voz: la pila de repeticiones
+C 0xAC64 sin ruido
+L 0xAC7D toca HL, DE y BC, las voces; A, cuales, un bit cada una
+C 0xAC84 las voces que suenan, un bit cada una
+C 0xAC8A lo guarda en los de repuesto
+C 0xAC8C las voces que suenan, un bit cada una
+C 0xAC90 ¿el ruido?
+C 0xAC95 ¿justo en una casilla?
+L 0xAC9A abre_las_voces
+C 0xACA2 que voces suenan, y cual lleva ruido
+C 0xACA9 por donde va la voz A
+L 0xACAD otra_voz
+C 0xACB9 y lo recupera
+C 0xACBA las voces que suenan, un bit cada una
+L 0xACBF sin_ruido
+L 0xACC3 empieza_una_voz
+C 0xACC3 por donde va
+L 0xACE5 valores_de_principio
+C 0xACEC la pila de las repeticiones
+C 0xACEF la voz: la pila de repeticiones
+C 0xACF2 que suene ya
+C 0xACF6 sin subir ni bajar
+C 0xACFA lo que dura
+C 0xACFE la forma de la envolvente
+C 0xAD03 ¿el ruido?
+C 0xAD06 en cuantas partes
+L 0xAD0B calla A, que voces
+C 0xAD0F las que no estan apretadas, a cero
+C 0xAD10 las voces que suenan, un bit cada una
+C 0xAD13 las voces que suenan, un bit cada una
+C 0xAD14 las voces que suenan, un bit cada una
+C 0xAD16 ¿el ruido?
+L 0xAD31 calla_el_ruido
+C 0xAD31 el registro de la mezcla
+L 0xAD44 interrupcion Las tres voces, una vez por cuadro
+C 0xAD4B por donde va la voz A
+C 0xAD57 por donde va la voz B
+C 0xAD63 por donde va la voz C
+L 0xAD6D una_voz
+C 0xAD6D las voces que suenan, un bit cada una
+C 0xAD72 todavia dura
+C 0xAD76 la voz: lo que le queda a la nota
+L 0xAD79 siguiente_orden
+C 0xAD79 por donde va
+C 0xAD7C la voz: por donde va
+C 0xAD82 el byte que toca de la musica
+C 0xAD85 una nota
+C 0xAD8A el volumen
+C 0xAD8F la envolvente
+C 0xAD94 80h, silencio
+C 0xAD97 cuanto dura
+C 0xAD9C 83h, sube o baja el tono
+C 0xADA1 84h, el periodo de la envolvente
+C 0xADA4 en cuantas partes
+C 0xADA9 8Bh, empieza una repeticion
+C 0xADAE 8Ch, acaba
+L 0xADB4 pasa_de_orden
+L 0xADB6 apunta_por_donde_va
+C 0xADB9 la voz: por donde va
+C 0xADBC la voz: por donde va
+L 0xADC2 se_acabo_la_voz
+C 0xADC9 ¿el ruido?
+L 0xADCD quita_su_bit
+C 0xADCD las que no estan apretadas, a cero
+C 0xADCE las voces que suenan, un bit cada una
+C 0xADD1 las voces que suenan, un bit cada una
+C 0xADD2 las voces que suenan, un bit cada una
+L 0xADD4 quita_el_ruido
+C 0xADD4 el registro de la mezcla
+L 0xADE4 nota
+C 0xADE4 lo que sube o baja el tono
+L 0xADF4 cuanto_dura
+C 0xADF4 la voz: lo que dura
+C 0xADF7 la voz: en cuantas partes
+L 0xADFA la_mitad
+C 0xADFD entre 2
+L 0xAE01 apunta_lo_que_dura
+C 0xAE01 lo que le queda
+C 0xAE04 la forma de la envolvente
+C 0xAE11 la voz: por donde va
+C 0xAE14 la voz: por donde va
+L 0xAE18 silencio
+C 0xAE19 ¿el ruido?
+L 0xAE2B volumen
+C 0xAE32 la orden siguiente
+L 0xAE35 duracion
+C 0xAE37 el byte que toca de la musica
+C 0xAE3A la voz: lo que dura
+C 0xAE3D la orden siguiente
+L 0xAE40 transporte
+C 0xAE42 el byte que toca de la musica
+C 0xAE45 la voz: lo que sube o baja el tono
+C 0xAE48 la orden siguiente
+L 0xAE4B periodo_de_la_envolvente
+C 0xAE5E la orden siguiente
+L 0xAE61 forma_de_la_envolvente
+C 0xAE63 la voz: la forma de la envolvente
+C 0xAE72 la orden siguiente
+L 0xAE75 en_cuantas_partes
+C 0xAE77 el byte que toca de la musica
+C 0xAE7A la voz: en cuantas partes
+C 0xAE7D la orden siguiente
+L 0xAE80 empieza_repeticion
+C 0xAE83 el byte que toca de la musica
+L 0xAE8B apunta_la_repeticion Por donde va y cuantas quedan, en su pila
+C 0xAE8B la voz: la pila de repeticiones
+C 0xAE8E la voz: la pila de repeticiones
+C 0xAE97 el sitio
+C 0xAE9B las veces
+C 0xAE9C la voz: la pila de repeticiones
+C 0xAE9F la voz: la pila de repeticiones
+L 0xAEA6 acaba_repeticion
+C 0xAEA6 la voz: la pila de repeticiones
+C 0xAEA9 la voz: la pila de repeticiones
+C 0xAEAC cuantas quedan
+C 0xAEB1 sin fin
+L 0xAEB7 una_vez_mas
+C 0xAEB9 vuelve al principio de la repeticion
+L 0xAEC3 ya_no_repite
+C 0xAEC3 tres bytes menos en la pila
+C 0xAEC6 la voz: la pila de repeticiones
+C 0xAEC9 la voz: la pila de repeticiones
+C 0xAECC la orden siguiente
+L 0xAECF tono_de_la_nota A, de 0 a 95; HL, el tono
+L 0xAED3 quita_octavas
+C 0xAED3 doce notas
+C 0xAED8 otra octava
+L 0xAEDB mira_la_tabla
+C 0xAEDB los tonos
+C 0xAEDE dos bytes cada uno
+C 0xAEE6 los dos bytes del tono
+L 0xAEED por_cada_octava La mitad
+C 0xAEF0 entre dos
+L 0xAEF9 redondea
+C 0xAEF9 lo que se perdio al partir
+L 0xAEFE redondea_p1
+L 0xAF38 escribe_en_el_PSG A, el registro; E, el valor. Guarda una copia
+C 0xAF48 copia de los registros del sonido
+C 0xAF4C copia de los registros del sonido
+L 0xAF50 lee_la_copia_del_PSG
+C 0xAF55 copia de los registros del sonido
+C 0xAF59 copia de los registros del sonido
+L 0xB185 prepara_el_video
+L 0xB18A otro_registro
+C 0xB193 los ocho
+L 0xB1A2 carga_los_dibujos
+C 0xB1A5 dibujos de los caracteres
+C 0xB1AB un tercio de la pantalla
+C 0xB1B1 dibujos de los caracteres
+C 0xB1B7 un tercio de la pantalla
+C 0xB1BD dibujos de los caracteres
+C 0xB1C3 un tercio de la pantalla
+C 0xB1DB el dibujo del sprite 24
+C 0xB1E5 De un cuarto de vuelta, las otras tres
+C 0xB20E el dibujo del sprite 24
+C 0xB211 colores de los sprites
+L 0xB214 otro_color
+C 0xB214 los sprites van de cuatro en cuatro bytes
+C 0xB21A ni hombre ni bichos
+C 0xB220 el record: golpes de los 18 hoyos
+C 0xB223 el record: golpes de los 18 hoyos
+C 0xB22A el record: golpes de los 18 hoyos
+C 0xB22B 3327 bytes
+C 0xB230 el record: golpes de los 18 hoyos
+L 0xB234 carga_los_colores
+C 0xB235 colores de los primeros caracteres
+L 0xB246 dos_colores
+C 0xB254 colores del campo
+L 0xB26C pon_uno_de_cada_cuatro
+L 0xB277 borra_la_pantalla
+C 0xB278 el dibujo del sprite 0
+L 0xB282 quita_los_sprites
+C 0xB282 el dibujo del sprite 24
+L 0xB28A otro_sprite
+C 0xB28A los sprites van de cuatro en cuatro bytes
+L 0xB291 prepara_el_hoyo
+C 0xB291 el hoyo, de 1 a 18
+C 0xB294 el siguiente
+C 0xB295 a cero
+C 0xB296 los golpes del primero en este hoyo
+C 0xB299 los golpes del segundo en este hoyo
+C 0xB29C 1, la bola ha entrado
+C 0xB29F 1, el primero ha acabado el hoyo
+C 0xB2A2 1, el segundo ha acabado el hoyo
+C 0xB2A5 a quien le toca
+C 0xB2A9 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0xB2AC a que distancia ve el campo el segundo
+C 0xB2AF el hoyo, de 1 a 18
+C 0xB2B9 donde se sale
+C 0xB2BC 1, el recorrido es el de la cinta
+C 0xB2BF ¿el de la cinta?
+L 0xB2C6 de_donde_se_sale
+C 0xB2CA 32 unidades por punto
+C 0xB2CC H por E
+C 0xB2CF donde esta la bola del primero, a lo ancho
+C 0xB2D2 donde esta la bola del segundo, a lo ancho
+C 0xB2D9 32 unidades por punto
+C 0xB2DB H por E
+C 0xB2DE donde esta la bola del primero, a lo alto
+C 0xB2E1 donde esta la bola del segundo, a lo alto
+C 0xB2E9 el dibujo del sprite 20
+L 0xB2EF otro_recuadro
+C 0xB32E cuantos juegan
+C 0xB331 ¿juega uno solo?
+L 0xB341 numero_y_par
+C 0xB34D el hoyo, de 1 a 18
+C 0xB354 el numero que se pinta
+C 0xB357 el dibujo del sprite 20
+C 0xB35A donde se pinta
+C 0xB35D empieza en 2
+C 0xB35F con cuantas cifras
+C 0xB362 con las cifras de D020
+C 0xB367 el par
+C 0xB36F el dibujo del sprite 20
+C 0xB375 De piezas de 4 por 4; las del cartucho o las de la cinta
+C 0xB379 donde esta la bandera
+C 0xB37E la columna de la bandera, en puntos
+C 0xB384 la linea de la bandera, en puntos
+C 0xB389 el mapa, 72 por 78
+C 0xB38C HL mas A y E
+C 0xB39A la musica
+L 0xB39E pon_un_trozo
+L 0xB3A6 borra_el_campo
+C 0xB3A7 el dibujo del sprite 0
+L 0xB3B1 casilla_de_un_sitio HL mas A y E
+C 0xB3B2 entre 8
+C 0xB3BD entre 8
+C 0xB3C4 32 unidades por punto
+C 0xB3C6 H por E
+L 0xB404 portada
+C 0xB404 ni hombre ni bichos
+C 0xB40A empieza en 1
+C 0xB40C el hoyo, de 1 a 18
+C 0xB40F el primer hoyo, de fondo
+C 0xB418 el mapa, 72 por 78
+C 0xB427 la musica
+L 0xB42D otra_bola Las letras de GOLF, bola a bola
+C 0xB437 de columna y renglon a direccion
+C 0xB440 un momento
+C 0xB444 Las letras de GOLF, bola a bola
+L 0xB446 letreros
+C 0xB449 el dibujo del sprite 4
+C 0xB44C HL, a donde; DE, que dice, hasta FFh
+C 0xB452 el dibujo del sprite 17
+C 0xB455 HL, a donde; DE, que dice, hasta FFh
+C 0xB458 en los dibujos de los caracteres, tercio 3
+C 0xB45B la distancia a lo ancho, o donde va un letrero
+C 0xB45E "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+L 0xB4E9 menu
+C 0xB4EC un rato
+C 0xB4F0 los golpes del primero en este hoyo
+C 0xB4F3 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0xB4F9 los golpes del primero en este hoyo
+C 0xB4FA 255 bytes
+L 0xB4FC uno_o_dos
+C 0xB4FC "ONE PLAYER"
+C 0xB4FF "TWO PLAYER"
+C 0xB505 ha apretado la L
+C 0xB509 silencio
+C 0xB50C 756 bytes: 18 hoyos y de donde se sale en cada uno
+L 0xB511 con_que_juega_cada_uno
+C 0xB511 cuantos juegan
+C 0xB518 un rato
+C 0xB51E por la voz B
+C 0xB521 "PLAYER 1"
+C 0xB524 el dibujo del sprite 21
+C 0xB527 HL, a donde; DE, que dice, hasta FFh
+C 0xB52A en los dibujos de los caracteres, tercio 3
+C 0xB52D la distancia a lo ancho, o donde va un letrero
+C 0xB530 "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+C 0xB533 con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xB536 con que juega el primero
+C 0xB53C un rato
+C 0xB546 por la voz B
+C 0xB549 "PLAYER 2"
+C 0xB54C el dibujo del sprite 21
+C 0xB54F HL, a donde; DE, que dice, hasta FFh
+C 0xB552 "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+C 0xB555 con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xB558 con que juega el segundo
+C 0xB55B un rato
+L 0xB55F borra_los_letreros
+C 0xB563 el dibujo del sprite 20
+L 0xB56A elige_entre_dos
+C 0xB570 el dibujo del sprite 21
+C 0xB573 HL, a donde; DE, que dice, hasta FFh
+C 0xB577 el dibujo del sprite 22
+C 0xB57A HL, a donde; DE, que dice, hasta FFh
+L 0xB580 mira_y_espera
+C 0xB58E la cuarta fila del teclado
+C 0xB593 la L
+C 0xB595 Sin que lo diga en ningun sitio, lee un recorrido de una cinta
+L 0xB599 el_de_arriba
+L 0xB5A2 el_de_abajo
+L 0xB5AB elegido
+L 0xB5AD la_L Sin que lo diga en ningun sitio, lee un recorrido de una cinta
+L 0xB5B0 pon_la_flecha
+C 0xB5B1 el dibujo del sprite 21
+C 0xB5B8 el dibujo del sprite 22
+L 0xB5C0 lee_un_recorrido 756 bytes: 18 hoyos y de donde se sale en cada uno
+C 0xB5C0 empieza en 1
+C 0xB5C2 1, el recorrido es el de la cinta
+C 0xB5C8 "TAPE SET"
+C 0xB5CB el dibujo del sprite 21
+C 0xB5CE HL, a donde; DE, que dice, hasta FFh
+L 0xB5D4 busca_en_la_cinta
+C 0xB5D4 en los dibujos de los caracteres, tercio 3
+C 0xB5D7 la distancia a lo ancho, o donde va un letrero
+C 0xB5DA "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+C 0xB5E0 "NOW READING"
+C 0xB5E3 el dibujo del sprite 21
+C 0xB5E6 HL, a donde; DE, que dice, hasta FFh
+C 0xB5EB en marcha el motor
+C 0xB5EE busca la cabecera
+C 0xB5F1 "TAPE READ ERROR", y vuelta a empezar
+C 0xB5F5 el nombre de lo que hay en la cinta
+L 0xB5F8 lee_el_nombre
+C 0xB5FF "TAPE READ ERROR", y vuelta a empezar
+C 0xB60D "GOLF"
+C 0xB610 el nombre de lo que hay en la cinta
+L 0xB613 compara_el_nombre
+C 0xB615 "TAPE READ ERROR", y vuelta a empezar
+C 0xB61B el dibujo del sprite 22
+C 0xB61E "FOUND"
+C 0xB621 HL, a donde; DE, que dice, hasta FFh
+C 0xB624 el dibujo del sprite 22
+C 0xB627 el nombre de lo que hay en la cinta
+C 0xB62A HL, a donde; DE, que dice, hasta FFh
+C 0xB635 "TAPE READ ERROR", y vuelta a empezar
+C 0xB637 donde va
+L 0xB63D lee_otro_byte
+C 0xB644 "TAPE READ ERROR", y vuelta a empezar
+L 0xB655 error_de_cinta "TAPE READ ERROR", y vuelta a empezar
+C 0xB65C el dibujo del sprite 21
+C 0xB65F HL, a donde; DE, que dice, hasta FFh
+C 0xB665 por la voz B
+L 0xB6DE sortea_el_viento Y la cuesta del green
+C 0xB6DE Con el registro R
+C 0xB6E2 hacia donde cae el green, de 1 a 8
+C 0xB6E5 Con el registro R
+C 0xB6E8 la cuesta, hasta cuatro
+C 0xB6EB cuanto cae el green, de 1 a 4
+C 0xB6EE Con el registro R
+C 0xB6F2 hacia donde sopla el viento, de 1 a 8
+C 0xB6F5 Con el registro R
+C 0xB6F8 cuanto sopla el viento, de 0 a 7
+C 0xB6FC no lo lee nadie
+L 0xB700 de_0_a_7 Con el registro R
+C 0xB702 ¿justo en una casilla?
+L 0xB705 cae_en_la_arena
+C 0xB708 por la voz B
+C 0xB70E el letrero que se pinta
+C 0xB711 tres veces
+C 0xB714 casi se para
+C 0xB717 H y L, cuanto queda de cada 256
+L 0xB723 hierba_alta
+C 0xB726 H y L, cuanto queda de cada 256
+L 0xB72A choca
+C 0xB72B ¿1?
+C 0xB732 por la voz B
+C 0xB738 H y L, cuanto queda de cada 256
+C 0xB73B El que salga
+L 0xB73D contra_las_rocas
+C 0xB740 por la voz B
+C 0xB746 H y L, cuanto queda de cada 256
+L 0xB749 rebota_a_un_lado El que salga
+C 0xB749 el cuadrante hacia donde va la bola
+C 0xB74C el cuadrante hacia donde va la bola
+L 0xB75E rebota_al_otro
+L 0xB766 apunta_el_rebote
+C 0xB767 empieza en 2
+C 0xB769 1, se ha salido del campo; 2, acaba de chocar
+L 0xB76D fuera_de_limites_2 "OB", y un golpe mas
+C 0xB770 por la voz B
+C 0xB776 el letrero que se pinta
+C 0xB779 tres veces
+L 0xB77C un_golpe_mas
+C 0xB77C a quien le toca
+C 0xB77F los golpes del primero en este hoyo
+C 0xB782 ¿el primero?
+C 0xB786 los golpes del segundo en este hoyo
+L 0xB789 sumalo
+C 0xB789 los golpes del segundo en este hoyo
+L 0xB793 cae_al_agua "POND": un golpe mas, y sale de la orilla
+C 0xB796 por la voz B
+C 0xB799 empieza en 208
+C 0xB79B la linea de la bola en la pantalla
+C 0xB7A4 el letrero que se pinta
+C 0xB7A7 tres veces
+C 0xB7AA de castigo
+C 0xB7AD a quien le toca
+C 0xB7B0 ¿el primero?
+C 0xB7B4 donde esta la bola del primero, a lo ancho
+C 0xB7B7 donde esta la bola del primero, a lo alto
+L 0xB7BD la_del_segundo
+C 0xB7BD donde esta la bola del segundo, a lo ancho
+C 0xB7C0 donde esta la bola del segundo, a lo alto
+L 0xB7C4 vuelve_por_donde_vino
+C 0xB7C4 empieza en 1
+C 0xB7C6 el cuadrante hacia donde va la bola
+C 0xB7C9 32 unidades por punto
+C 0xB7CB HL entre C
+C 0xB7CF lo que separa la bola del principio, a lo ancho
+C 0xB7D2 la velocidad a lo ancho, para comparar
+C 0xB7D6 HL entre C
+C 0xB7DA la velocidad a lo alto, para comparar
+C 0xB7DD donde esta la bola, a lo alto
+C 0xB7E0 HL entre C
+C 0xB7E7 cambia de signo
+C 0xB7E9 el cuadrante hacia donde va la bola
+C 0xB7EC el cuadrante hacia donde va la bola
+L 0xB7ED y_a_lo_ancho
+C 0xB7ED lo que separa la bola del principio, a lo alto
+C 0xB7F0 donde esta la bola, a lo ancho
+C 0xB7F3 HL entre C
+C 0xB7F6 lo que separa la bola del principio, a lo ancho
+C 0xB7FD cambia de signo
+C 0xB802 el cuadrante hacia donde va la bola
+C 0xB806 el cuadrante hacia donde va la bola
+L 0xB80C estaba_al_otro_lado
+C 0xB80F el cuadrante hacia donde va la bola
+C 0xB812 ¿ninguno?
+L 0xB817 apunta_el_lado
+C 0xB818 el cuadrante hacia donde va la bola
+L 0xB81C cual_es_mayor
+C 0xB81C lo que separa la bola del principio, a lo ancho
+C 0xB820 a cero
+C 0xB821 cuando se para la bola, o cual es mayor
+C 0xB824 lo que separa la bola del principio, a lo alto
+C 0xB82A cuando se para la bola, o cual es mayor
+C 0xB82D cuando se para la bola, o cual es mayor
+L 0xB82E cuantos_pasos
+L 0xB832 otro_paso_atras
+C 0xB833 donde se ve
+C 0xB843 H por E
+C 0xB846 HL entre C
+C 0xB850 la columna de la bola, en puntos
+C 0xB853 el paso a lo ancho, con signo
+C 0xB858 la columna de la bola, en puntos
+C 0xB863 la linea de la bola, en puntos
+C 0xB866 el paso a lo alto, con signo
+C 0xB86B la linea de la bola, en puntos
+C 0xB872 D, la clase: 1 arbol, 2 y 3 rocas, 4 y 5 fuera, 7 agua, 8 arena, 9 hierba alta, 10 calle
+L 0xB87D no_encuentra_orilla
+C 0xB87E la velocidad a lo ancho, para comparar
+C 0xB881 la columna de la bola, en puntos
+C 0xB884 la velocidad a lo alto, para comparar
+C 0xB887 la linea de la bola, en puntos
+L 0xB88A ha_salido_del_agua
+C 0xB88A la columna de la bola, en puntos
+C 0xB890 donde esta la bola, a lo ancho
+C 0xB893 la linea de la bola, en puntos
+C 0xB899 donde esta la bola, a lo alto
+L 0xB89D a_sitio_del_campo
+C 0xB8A1 HL entre C
+C 0xB8A7 H por E
+C 0xB8AC 32 unidades por punto
+C 0xB8B0 H por E
+L 0xB8B4 el_menor
+C 0xB8B4 lo que separa la bola del principio, a lo ancho
+C 0xB8B8 cuando se para la bola, o cual es mayor
+C 0xB8BB ¿cual es mayor?
+L 0xB8C0 el_mayor
+C 0xB8C0 lo que separa la bola del principio, a lo ancho
+C 0xB8C4 cuando se para la bola, o cual es mayor
+C 0xB8C7 ¿cual es mayor?
+L 0xB8CA el_de_lo_alto
+C 0xB8CA lo que separa la bola del principio, a lo alto
+L 0xB8CE el_de_lo_ancho
+L 0xB8D0 paso_mayor
+C 0xB8D1 cuando se para la bola, o cual es mayor
+C 0xB8D4 ¿cual es mayor?
+L 0xB8D9 paso_menor
+C 0xB8DA cuando se para la bola, o cual es mayor
+C 0xB8DD ¿cual es mayor?
+L 0xB8E0 apuntalo_a_lo_ancho
+C 0xB8E4 lo que avanza a lo ancho
+L 0xB8E8 apuntalo_a_lo_alto
+C 0xB8EC lo que avanza a lo alto
+L 0xB8F8 a_puntos_de_la_pantalla
+C 0xB8F8 donde esta la bola, a lo ancho
+C 0xB8FB de campo a puntos
+C 0xB8FE la columna de la bola, en puntos
+C 0xB901 donde esta la bola, a lo alto
+C 0xB904 de campo a puntos
+C 0xB907 la linea de la bola, en puntos
+L 0xB90B entre_32
+C 0xB90B 32 unidades por punto
+C 0xB90D HL entre C
+L 0xB912 tarjeta
+C 0xB915 ni hombre ni bichos
+C 0xB91E C y B, la columna y el renglon
+C 0xB927 C y B, la columna y el renglon
+C 0xB930 C y B, la columna y el renglon
+C 0xB939 C y B, la columna y el renglon
+C 0xB942 C y B, la columna y el renglon
+C 0xB94B C y B, la columna y el renglon
+C 0xB953 el dibujo del sprite 3
+C 0xB95E el dibujo del sprite 3
+C 0xB969 el dibujo del sprite 21
+C 0xB974 el dibujo del sprite 21
+C 0xB97A empieza en 2
+C 0xB97C con cuantas cifras
+C 0xB989 el par
+C 0xB991 la tarjeta del primero
+C 0xB997 cuantos juegan
+C 0xB99A ¿juegan dos?
+C 0xB9A0 la tarjeta del segundo
+L 0xB9A6 los_totales
+C 0xB9AC la distancia a lo ancho, o donde va un letrero
+C 0xB9AF empieza en 3
+C 0xB9B1 con cuantas cifras
+C 0xB9B4 el hoyo, de 1 a 18
+C 0xB9BA el dibujo del sprite 23
+C 0xB9BD donde se pinta
+C 0xB9C0 Del par, hasta este hoyo
+C 0xB9C3 cuantos juegan
+C 0xB9C6 ¿juegan dos?
+C 0xB9C8 "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+C 0xB9CB el hoyo, de 1 a 18
+C 0xB9D1 el dibujo del sprite 23
+C 0xB9D4 donde se pinta
+C 0xB9D7 Del par, hasta este hoyo
+C 0xB9DA "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+L 0xB9DD una_columna_de_la_tarjeta
+L 0xB9DF otro_hoyo_2
+C 0xB9E0 19 menos lo que queda: el hoyo
+L 0xB9EC primera_mitad
+C 0xB9EE dos renglones por hoyo
+C 0xB9F1 la segunda vuelta
+C 0xB9F6 quince columnas mas alla
+L 0xB9FB su_sitio
+C 0xB9FB de columna y renglon a direccion
+C 0xB9FE donde se pinta
+L 0xBA09 hay_numero
+C 0xBA10 el numero que se pinta
+C 0xBA14 con las cifras de D020
+L 0xBA18 al_siguiente
+L 0xBA1C sumas_de_nueve
+C 0xBA1C empieza en 3
+C 0xBA1E con cuantas cifras
+C 0xBA21 la tarjeta del primero
+C 0xBA2A la tarjeta del primero
+C 0xBA33 cuantos juegan
+C 0xBA36 ¿juegan dos?
+C 0xBA39 la tarjeta del segundo
+C 0xBA42 la tarjeta del segundo
+L 0xBA4C suma_nueve_hoyos
+L 0xBA52 otro_sumando
+L 0xBA58 sigue_sumando
+L 0xBA64 no_mas_de_999
+C 0xBA64 el numero que se pinta
+C 0xBA69 de columna y renglon a direccion
+C 0xBA6C donde se pinta
+C 0xBA6F con las cifras de D020
+L 0xBA73 por_encima_o_por_debajo Del par, hasta este hoyo
+C 0xBA77 la tarjeta del primero
+C 0xBA7E la tarjeta del segundo
+L 0xBA81 los_suyos
+C 0xBA89 el par
+C 0xBA91 sin acarreo, para restar
+C 0xBA92 golpes menos par
+C 0xBA96 el numero que se pinta
+C 0xBA9A donde se pinta
+C 0xBA9E con las cifras de D020
+L 0xBAAF un_mas
+L 0xBAB5 por_debajo
+C 0xBAB9 sin acarreo, para restar
+C 0xBABC el numero que se pinta
+C 0xBAC0 donde se pinta
+C 0xBAC4 con las cifras de D020
+L 0xBAD5 un_menos
+L 0xBADB suma_hoyos
+L 0xBAE1 sin_acarreo
+L 0xBAE5 letrero_en C y B, la columna y el renglon
+C 0xBAE5 de columna y renglon a direccion
+L 0xBAE8 letrero HL, a donde; DE, que dice, hasta FFh
+L 0xBAEA otra_letra
+L 0xBAF4 sitio_en_la_pantalla
+C 0xBAF6 el dibujo del sprite 0
+C 0xBAF9 32 bytes
+C 0xBAFC sin acarreo, para restar
+L 0xBB00 otro_renglon_2
+C 0xBB00 renglon a renglon
+C 0xBB03 y la columna
+L 0xBB3A final_de_la_partida El total y el record
+C 0xBB3D ni hombre ni bichos
+C 0xBB43 empieza en 3
+C 0xBB45 con cuantas cifras
+C 0xBB48 el total del primero
+C 0xBB4C la tarjeta del primero
+C 0xBB52 cuantos juegan
+C 0xBB55 juega uno solo: se salta el record
+C 0xBB59 el total del segundo
+C 0xBB5D la tarjeta del segundo
+C 0xBB63 el total del primero
+C 0xBB66 el total del segundo
+L 0xBB70 el_mejor_de_los_dos
+C 0xBB70 el record: golpes de los 18 hoyos
+C 0xBB77 Solo si juegan dos
+L 0xBB7A apunta_el_record Solo si juegan dos
+C 0xBB7A el record: golpes de los 18 hoyos
+L 0xBB7D pinta_los_totales
+C 0xBB80 "YOUR TOTAL SCORE"
+C 0xBB83 HL, a donde; DE, que dice, hasta FFh
+C 0xBB89 "HI-SCORE"
+C 0xBB8C HL, a donde; DE, que dice, hasta FFh
+C 0xBB92 el dibujo del sprite 7
+C 0xBB95 HL, a donde; DE, que dice, hasta FFh
+C 0xBB9B el dibujo del sprite 14
+C 0xBB9E HL, a donde; DE, que dice, hasta FFh
+C 0xBBA3 el record: golpes de los 18 hoyos
+C 0xBBA7 Y lo que se separa de 72
+C 0xBBAC el total del primero
+C 0xBBB0 Y lo que se separa de 72
+C 0xBBB3 cuantos juegan
+C 0xBBB6 ¿juega uno solo?
+C 0xBBBD el dibujo del sprite 9
+C 0xBBC0 HL, a donde; DE, que dice, hasta FFh
+C 0xBBC5 el total del segundo
+C 0xBBC9 Y lo que se separa de 72
+L 0xBBCC espera_el_boton_2
+C 0xBBCC en los dibujos de los caracteres, tercio 3
+C 0xBBCF la distancia a lo ancho, o donde va un letrero
+C 0xBBD2 "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+L 0xBBD5 suma_los_18
+L 0xBBDA otro_hoyo_3
+L 0xBBE0 sin_acarreo_2
+L 0xBBEA pinta_un_total Y lo que se separa de 72
+C 0xBBF0 el numero que se pinta
+C 0xBBF6 de columna y renglon a direccion
+C 0xBBF9 donde se pinta
+C 0xBBFD con las cifras de D020
+C 0xBC02 72: el par del campo
+C 0xBC05 sin acarreo, para restar
+C 0xBC0C el numero que se pinta
+L 0xBC13 igual_que_el_par
+C 0xBC13 el numero que se pinta
+L 0xBC19 por_debajo_2
+C 0xBC1A las que no estan apretadas, a cero
+C 0xBC1D las que no estan apretadas, a cero
+C 0xBC20 el numero que se pinta
+L 0xBC25 pinta_la_diferencia
+C 0xBC27 de columna y renglon a direccion
+C 0xBC2E donde se pinta
+C 0xBC31 con las cifras de D020
+L 0xBC35 espera_un_boton "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+L 0xBC38 otra_mirada
+L 0xBC3A otro_mando
+C 0xBC3E con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xBC41 A: 0, el boton; FFh, nada; o la direccion
+C 0xBC50 ¿12?
+C 0xBC52 "PUSH BUTTON", parpadeando. Apunta quien ha apretado
+C 0xBC5B la distancia a lo ancho, o donde va un letrero
+C 0xBC62 C y B, la columna y el renglon
+L 0xBC6A borra_el_letrero
+C 0xBC6B la distancia a lo ancho, o donde va un letrero
+C 0xBC6F de columna y renglon a direccion
+L 0xBCAF prepara_el_turno Juega el que esta mas lejos
+C 0xBCAF cuantos juegan
+C 0xBCB2 ¿juega uno solo?
+C 0xBCB6 1, el primero ha acabado el hoyo
+C 0xBCB9 ¿ha acabado el primero?
+C 0xBCBD 1, el segundo ha acabado el hoyo
+C 0xBCC0 ¿ha acabado el segundo?
+C 0xBCC4 empieza en 2
+C 0xBCC6 a quien le toca
+C 0xBCC9 a que distancia ve el campo el segundo
+C 0xBCD0 empieza en 1
+C 0xBCD2 a quien le toca
+C 0xBCD5 a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0xBCDC quien esta mas lejos
+L 0xBCE1 juega_el_primero
+C 0xBCE1 con que juega el primero
+C 0xBCE4 con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xBCE9 los golpes del primero en este hoyo
+L 0xBCEE juega_el_segundo
+C 0xBCEE con que juega el segundo
+C 0xBCF1 con que se juega ahora: 0 teclado, 1 y 2 mandos
+C 0xBCF6 los golpes del segundo en este hoyo
+L 0xBCF9 carga_sus_datos
+C 0xBCF9 a quien le toca
+C 0xBCFC los golpes del segundo en este hoyo
+C 0xBCFF a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xBD06 donde esta la bola, a lo ancho
+C 0xBD0D donde esta la bola, a lo alto
+C 0xBD11 a cero
+C 0xBD12 la altura de la bola
+C 0xBD18 a quien le toca
+C 0xBD1B ¿el primero?
+L 0xBD22 color_de_su_ropa
+C 0xBD24 el dibujo del sprite 24
+L 0xBD27 otro_color_2
+C 0xBD27 los sprites van de cuatro en cuatro bytes
+C 0xBD2D empieza en 3
+C 0xBD2F por donde va el palo, de 1 a 9
+C 0xBD35 el dibujo del sprite 22
+C 0xBD3B a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xBD3E ¿en el green?
+L 0xBD45 letras_del_palo
+C 0xBD4F empieza en 1
+C 0xBD51 hacia donde apunta, de 1 a 64
+C 0xBD54 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xBD57 ¿en el green?
+L 0xBD65 recuadro_del_putt
+C 0xBD6B Una cruz alrededor de la bola
+C 0xBD6E el dibujo del sprite 22
+C 0xBD71 a quien le toca
+C 0xBD74 ¿el primero?
+L 0xBD84 para_el_primero
+L 0xBD90 pinta_un_recuadro
+C 0xBD92 el dibujo del sprite 20
+L 0xBD95 otro_renglon_3
+C 0xBD9E un renglon de la pantalla
+L 0xBDA6 lee_dos_bytes
+L 0xBDB7 distancia_hasta_el_hoyo La raiz de la suma de los cuadrados
+C 0xBDB9 la distancia a lo ancho, o donde va un letrero
+C 0xBDBD donde esta la bola del primero, a lo ancho
+C 0xBDC0 a quien le toca
+C 0xBDC3 ¿el primero?
+C 0xBDC7 donde esta la bola del segundo, a lo ancho
+L 0xBDCA y_la_linea
+C 0xBDCB la columna de la bandera, en puntos
+C 0xBDD1 la distancia a lo alto
+C 0xBDD5 donde esta la bola del primero, a lo alto
+C 0xBDD8 a quien le toca
+C 0xBDDB ¿el primero?
+C 0xBDDF donde esta la bola del segundo, a lo alto
+L 0xBDE2 los_cuadrados
+C 0xBDE3 la linea de la bandera, en puntos
+C 0xBDE9 la distancia a lo ancho, o donde va un letrero
+C 0xBDEE al cuadrado
+C 0xBDF1 la distancia a lo ancho, o donde va un letrero
+C 0xBDF4 la distancia a lo alto
+C 0xBDF9 H por E
+C 0xBDFE la distancia a lo ancho, o donde va un letrero
+C 0xBE02 y la raiz
+C 0xBE06 por dos: metros
+C 0xBE08 lo que falta hasta el hoyo
+L 0xBE0E resta_y_sin_signo
+C 0xBE28 entre 2
+C 0xBE2C entre 2
+C 0xBE30 entre 2
+C 0xBE34 sin acarreo, para restar
+C 0xBE3A las que no estan apretadas, a cero
+C 0xBE3D las que no estan apretadas, a cero
+L 0xBE40 segun_la_vista_2
+C 0xBE40 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+L 0xBE4A la_mitad_otra_vez
+C 0xBE4A entre 2
+L 0xBE50 apuntala
+C 0xBE51 entre 2
+L 0xBE58 pinta_el_campo
+C 0xBE58 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xBE5B ¿el campo entero?
+C 0xBE5F el dibujo del sprite 0
+C 0xBE6A la columna de la bandera, en puntos
+C 0xBE6D donde empieza el green a lo ancho
+C 0xBE77 la linea de la bandera, en puntos
+C 0xBE7A donde empieza el green a lo alto
+C 0xBE81 32 unidades por punto
+C 0xBE83 H por E
+L 0xBE92 el_campo_entero
+C 0xBE92 el mapa, 72 por 78
+L 0xBE9A el_campo_entero_p1
+L 0xBEA4 resta_el_borde
+C 0xBEA5 el hoyo, de 1 a 18
+C 0xBEAD donde empieza el green de este hoyo
+L 0xBEB2 que_vista_le_toca El green, si esta cerca; si no, el campo entero
+C 0xBEB2 donde esta la bola, a lo ancho
+C 0xBEBB donde empieza el green a lo ancho
+C 0xBEC7 donde esta la bola, a lo alto
+C 0xBED0 donde empieza el green a lo alto
+L 0xBEE1 campo_entero
+L 0xBF06 vista_1
+C 0xBF06 empieza en 1
+L 0xBF08 apunta_la_vista
+C 0xBF08 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+L 0xBF0C guarda_sus_datos
+C 0xBF0C El green, si esta cerca; si no, el campo entero
+C 0xBF0F a que distancia ve el campo el primero: 1 entero, 2 mas cerca, 3 el green
+C 0xBF13 a quien le toca
+C 0xBF16 ¿el primero?
+C 0xBF1A a que distancia ve el campo el segundo
+L 0xBF1E los_de_este
+C 0xBF1E donde esta la bola, a lo ancho
+C 0xBF21 el jugador: su bola, a lo ancho
+C 0xBF24 el jugador: su bola, a lo ancho
+C 0xBF27 donde esta la bola, a lo alto
+C 0xBF2A el jugador: su bola, a lo alto
+C 0xBF2D el jugador: su bola, a lo alto
+C 0xBF30 a que distancia se ve el campo: 1 entero, 2 mas cerca, 3 el green
+C 0xBF33 el jugador: a que distancia ve el campo
+L 0xBF36 esta_dentro
+L 0xBF47 por_32
+C 0xBF47 el hoyo, de 1 a 18
+C 0xBF50 32 unidades por punto
+C 0xBF52 H por E
+L 0xBF57 toca_tres_voces
+C 0xBF57 la musica: voz A
+C 0xBF5A la musica: voz B
+C 0xBF5E la musica: voz C
+C 0xBF62 la musica: voz A
+C 0xBF65 la musica: voz B
+C 0xBF68 la musica: voz C
+C 0xBF6B las tres voces
+L 0xBF71 calla_todo
+C 0xBF71 la musica: voz A
+C 0xBF74 la musica: voz B
+C 0xBF77 la musica: voz C
+C 0xBF7A las tres voces
+L 0xBF80 toca_un_ruido
+C 0xBF81 silencio
+C 0xBF85 la musica: voz B
+C 0xBF8B la musica: voz B
